@@ -1,0 +1,28 @@
+{
+  "name": "namaste-react",
+  "version": "1.0.0",
+  "description": "Namaste React",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ravi-4800/namaste-react.git"
+  },
+  "author": "Ravi Yadav",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ravi-4800/namaste-react/issues"
+  },
+  "homepage": "https://github.com/ravi-4800/namaste-react#readme",
+  "devDependencies": {
+    "parcel": "^2.16.3"
+  },
+  "dependencies": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "browserslist": [
+    "last 10 version"
+  ]
+}
