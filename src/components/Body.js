@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import RestaurantCard from "./RestaurantCard";
 import Shimmer from "./Shimmer";
 import { reslist } from "../utils/mockData";
+import { RESTAURANT_URL } from "../utils/constants";
+import { Link } from "react-router";
 
 const Body = () => {
   const [restaurants, setRestaurants] = useState([]);
@@ -13,13 +15,10 @@ const Body = () => {
   }, []);
 
   const fetchData = async () => {
-    const data = await fetch(
-      "https://www.swiggy.com/dapi/restaurants/list/v5?lat=26.46310&lng=80.34790&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING"
-    );
+    const data = await fetch(RESTAURANT_URL);
     const json = await data.json();
-
     const restaurants =
-      json?.data?.cards[4]?.card?.card?.gridElements?.infoWithStyle
+      json?.data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle
         ?.restaurants;
     setRestaurants(restaurants);
     setFilteredRestaurants(restaurants);
@@ -66,7 +65,9 @@ const Body = () => {
           <Shimmer />
         ) : (
           filteredRestaurants.map((resData) => (
-            <RestaurantCard key={resData.info.id} resData={resData} />
+            <Link to={"/restaurants/" + resData.info.id} key={resData.info.id}>
+              <RestaurantCard resData={resData} />
+            </Link>
           ))
         )}
       </div>
