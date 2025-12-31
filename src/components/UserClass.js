@@ -1,4 +1,5 @@
 import React from "react";
+import Address from "./Address";
 
 class UserClass extends React.Component {
   constructor(props) {
@@ -8,17 +9,17 @@ class UserClass extends React.Component {
       count: 0,
       count2: 2,
     };
-    console.log("UserClass constructor");
+    console.log(this.props.name + " UserClass constructor");
   }
 
   componentDidMount() {
-    console.log("UserClass componentDidMount");
+    console.log(this.props.name + " UserClass componentDidMount");
   }
 
   render() {
     const { name, location } = this.props;
     const { count, count2 } = this.state;
-    console.log("UserClass render");
+    console.log(name + " UserClass render");
     return (
       <div className="user-card">
         <h1>count: {count}</h1>
@@ -31,9 +32,9 @@ class UserClass extends React.Component {
         >
           increase count
         </button>
-        <h1>{name}</h1>
-        <h3>{location}</h3>
-        <h3>john@email.com</h3>
+        <h2>{name}</h2>
+        <Address country={location} />
+        <h4>john@email.com</h4>
       </div>
     );
   }

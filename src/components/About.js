@@ -20,7 +20,8 @@ class About extends Component {
         <h1>About</h1>
         <h2>This is Namaste React series</h2>
         {/* <User name="John Doe (function)" location="Canada (function)" /> */}
-        <UserClass name="John Doe (class)" location="Canada (class)" />
+        <UserClass name="First" location="Canada (class)" />
+        <UserClass name="Second" location="US (class)" />
       </div>
     );
   }
