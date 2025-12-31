@@ -1,15 +1,41 @@
 import User from "./User";
 import UserClass from "./UserClass";
+import { Component } from "react";
 
-const About = () => {
-  return (
-    <div>
-      <h1>About</h1>
-      <h2>This is Namaste React series</h2>
-      <User name="John Doe (function)" location="Canada (function)" />
-      <UserClass name="John Doe (class)" location="Canada (class)" />
-    </div>
-  );
-};
+// class based component
+class About extends Component {
+  constructor(props) {
+    super(props);
+    console.log("About constructor");
+  }
+
+  componentDidMount() {
+    console.log("About componentDidMount");
+  }
+
+  render() {
+    console.log("About render");
+    return (
+      <div>
+        <h1>About</h1>
+        <h2>This is Namaste React series</h2>
+        {/* <User name="John Doe (function)" location="Canada (function)" /> */}
+        <UserClass name="John Doe (class)" location="Canada (class)" />
+      </div>
+    );
+  }
+}
+
+// functional component
+// const About = () => {
+//   return (
+//     <div>
+//       <h1>About</h1>
+//       <h2>This is Namaste React series</h2>
+//       <User name="John Doe (function)" location="Canada (function)" />
+//       <UserClass name="John Doe (class)" location="Canada (class)" />
+//     </div>
+//   );
+// };
 
 export default About;

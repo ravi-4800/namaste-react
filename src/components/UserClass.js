@@ -8,11 +8,17 @@ class UserClass extends React.Component {
       count: 0,
       count2: 2,
     };
+    console.log("UserClass constructor");
+  }
+
+  componentDidMount() {
+    console.log("UserClass componentDidMount");
   }
 
   render() {
     const { name, location } = this.props;
     const { count, count2 } = this.state;
+    console.log("UserClass render");
     return (
       <div className="user-card">
         <h1>count: {count}</h1>
