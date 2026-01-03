@@ -36,17 +36,18 @@ const Body = () => {
 
   return (
     <div className="body">
-      <div className="res-filter">
-        <div className="search">
+      <div className="flex m-4">
+        <div>
           <input
             type="text"
-            className="search-box"
+            className="border border-2 border-r-2"
             value={searchValue}
             onChange={(e) => {
               setSearchValue(e.target.value);
             }}
           />
           <button
+            className="mx-8 px-4 bg-green-200 rounded-lg"
             onClick={() => {
               const filteredRes = restaurants.filter((res) =>
                 res?.info?.name
@@ -59,18 +60,20 @@ const Body = () => {
             Search
           </button>
         </div>
-        <button
-          onClick={() => {
-            const topRatedRestaurants = restaurants.filter((resData) => {
-              return resData.info.avgRating > 4.5;
-            });
-            setFilteredRestaurants(topRatedRestaurants);
-          }}
-        >
-          Top Rated Restaurants
-        </button>
+        <div className="mx-16 px-4 bg-green-200 rounded-lg">
+          <button
+            onClick={() => {
+              const topRatedRestaurants = restaurants.filter((resData) => {
+                return resData.info.avgRating > 4.5;
+              });
+              setFilteredRestaurants(topRatedRestaurants);
+            }}
+          >
+            Top Rated Restaurants
+          </button>
+        </div>
       </div>
-      <div className="restaurant-container">
+      <div className="flex flex-wrap">
         {filteredRestaurants.length === 0 ? (
           <Shimmer />
         ) : (

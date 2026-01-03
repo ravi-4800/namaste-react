@@ -21,17 +21,20 @@ class UserClass extends React.Component {
     const { count, count2 } = this.state;
     console.log(name + " UserClass render");
     return (
-      <div className="user-card">
-        <h1>count: {count}</h1>
-        <button
-          onClick={() => {
-            this.setState({
-              count: count + 1,
-            });
-          }}
-        >
-          increase count
-        </button>
+      <div className="border my-1 p-4">
+        <div className="flex">
+          <h1 className="font-extrabold">count: {count}</h1>
+          <button
+            className="bg-green-200 rounded-lg px-1 mx-2"
+            onClick={() => {
+              this.setState({
+                count: count + 1,
+              });
+            }}
+          >
+            increase count
+          </button>
+        </div>
         <h2>{name}</h2>
         <Address country={location} />
         <h4>john@email.com</h4>

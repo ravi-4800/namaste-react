@@ -16,8 +16,8 @@ class About extends Component {
   render() {
     console.log("About render");
     return (
-      <div>
-        <h1>About</h1>
+      <div className="m-4 p-4">
+        <h1 className="font-black text-[24px]">About</h1>
         <h2>This is Namaste React series</h2>
         {/* <User name="John Doe (function)" location="Canada (function)" /> */}
         <UserClass name="First" location="Canada (class)" />

@@ -15,13 +15,13 @@ const RestaurantMenu = () => {
     menu.cards[4].groupedCard.cardGroupMap.REGULAR.cards[1].card.card;
 
   return (
-    <div className="rest-menu">
-      <h1>{name}</h1>
+    <div className="p-4 m-4">
+      <h1 className="font-black text-[24px]">{name}</h1>
       <p>
         {cuisines.join(", ")} - {costForTwoMessage}
       </p>
-      <h2>Menu</h2>
-      <ul>
+      <h2 className="font-black text-[24px] mt-2">Menu</h2>
+      <ul className="list-disc mx-8">
         {itemCards.map((menuItem) => (
           <li key={menuItem.card.info.id}>
             {menuItem.card.info.name} - Rs. {menuItem.card.info.price / 100}
