@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import RestaurantCard from "./RestaurantCard";
+import RestaurantCard, { withVegLabel } from "./RestaurantCard";
 import Shimmer from "./Shimmer";
 import { reslist } from "../utils/mockData";
 import { RESTAURANT_URL } from "../utils/constants";
@@ -11,6 +11,7 @@ const Body = () => {
   const [filteredRestaurants, setFilteredRestaurants] = useState([]);
   const [searchValue, setSearchValue] = useState("");
   const onlineStatus = useOnlineStatus();
+  const VegRestaurantCard = withVegLabel(RestaurantCard);
 
   useEffect(() => {
     fetchData();
@@ -79,7 +80,11 @@ const Body = () => {
         ) : (
           filteredRestaurants.map((resData) => (
             <Link to={"/restaurants/" + resData.info.id} key={resData.info.id}>
-              <RestaurantCard resData={resData} />
+              {resData.info.veg ? (
+                <VegRestaurantCard resData={resData} />
+              ) : (
+                <RestaurantCard resData={resData} />
+              )}
             </Link>
           ))
         )}

@@ -24,4 +24,18 @@ const RestaurantCard = (props) => {
   );
 };
 
+// Higher order component
+export const withVegLabel = (RestaurantCard) => {
+  return (props) => {
+    return (
+      <div>
+        <label className="absolute bg-white text-green-500 m-2 p-2 rounded-lg border-2 border-green-500">
+          Veg
+        </label>
+        <RestaurantCard {...props} />
+      </div>
+    );
+  };
+};
+
 export default RestaurantCard;
