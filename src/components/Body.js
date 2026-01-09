@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import RestaurantCard, { withVegLabel } from "./RestaurantCard";
 import Shimmer from "./Shimmer";
 import { reslist } from "../utils/mockData";
 import { RESTAURANT_URL } from "../utils/constants";
 import { Link } from "react-router";
 import useOnlineStatus from "../utils/useOnlineStatus";
+import UserContext from "../utils/UserContext";
 
 const Body = () => {
   const [restaurants, setRestaurants] = useState([]);
@@ -12,6 +13,8 @@ const Body = () => {
   const [searchValue, setSearchValue] = useState("");
   const onlineStatus = useOnlineStatus();
   const VegRestaurantCard = withVegLabel(RestaurantCard);
+
+  const { loggedInUser, setUserName } = useContext(UserContext);
 
   useEffect(() => {
     fetchData();
@@ -76,9 +79,9 @@ const Body = () => {
         <input
           type="text"
           className="border border-2 border-r-2"
-          value={searchValue}
+          value={loggedInUser}
           onChange={(e) => {
-            setSearchValue(e.target.value);
+            setUserName(e.target.value);
           }}
         />
       </div>
