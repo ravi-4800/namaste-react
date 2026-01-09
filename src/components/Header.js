@@ -1,11 +1,14 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { Link } from "react-router";
 import { LOGO_URL } from "../utils/constants";
 import useOnlineStatus from "../utils/useOnlineStatus";
+import UserContext from "../utils/UserContext";
 
 const Header = () => {
   const [loginButton, setLoginButton] = useState("Login");
   const onlineStatus = useOnlineStatus();
+
+  const { loggedInUser } = useContext(UserContext);
 
   return (
     <div className="flex justify-between bg-green-200">
@@ -39,6 +42,7 @@ const Header = () => {
           >
             {loginButton}
           </button>
+          <li className="p-4 font-bold">{loggedInUser}</li>
         </ul>
       </div>
     </div>

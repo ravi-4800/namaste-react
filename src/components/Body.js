@@ -73,6 +73,14 @@ const Body = () => {
             Top Rated Restaurants
           </button>
         </div>
+        <input
+          type="text"
+          className="border border-2 border-r-2"
+          value={searchValue}
+          onChange={(e) => {
+            setSearchValue(e.target.value);
+          }}
+        />
       </div>
       <div className="flex flex-wrap">
         {filteredRestaurants.length === 0 ? (
